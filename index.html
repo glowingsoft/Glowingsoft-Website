@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Canonical is set dynamically per-route so every page gets its own URL, not a shared one -->
+    <script>
+      (function(){
+        var link = document.createElement('link');
+        link.rel = 'canonical';
+        var p = window.location.pathname;
+        if(p !== '/' && p.charAt(p.length - 1) === '/') p = p.slice(0, -1);
+        link.href = 'https://www.glowingsoft.com' + p;
+        document.head.appendChild(link);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta -->
+    <title>Fintech, Banking and Enterprise Software Development | Glowingsoft</title>
+    <meta
+      name="description"
+      content="Glowingsoft builds secure digital banking, payment systems, and AI-powered enterprise software for financial institutions and growing enterprises."
+    />
+    <meta name="author" content="Glowingsoft Technologies" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fintech, Banking and Enterprise Software Development | Glowingsoft" />
+    <meta
+      property="og:description"
+      content="Glowingsoft builds secure digital banking, payment systems, and AI-powered enterprise software for financial institutions and growing enterprises."
+    />
+    <meta property="og:image" content="https://www.glowingsoft.com/images/hero-home.webp" />
+    <meta property="og:url" content="https://www.glowingsoft.com" />
+
+    <!-- CDN preconnect — warms up TCP/TLS for service page images -->
+    <link rel="preconnect" href="https://cwtausif.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cwtausif.com" />
+
+    <!-- LCP hero preload — must match the src used in HomeView -->
+    <link rel="preload" as="image" href="/images/hero-home.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Fonts — non-blocking via print media swap trick -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Righteous&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Righteous&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <style>.seo-fallback{display:none}</style>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Glowingsoft Technologies",
+        "url": "https://www.glowingsoft.com",
+        "logo": "https://www.glowingsoft.com/logo.png",
+        "description": "Glowingsoft Technologies builds secure financial infrastructure, enterprise software, and AI-powered business systems for financial institutions, logistics companies, and growing enterprises worldwide.",
+        "telephone": "+92-307-7898122",
+        "email": "info@glowingsoft.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+92-307-7898122",
+          "contactType": "customer support",
+          "areaServed": "Worldwide",
+          "availableLanguage": "English",
+          "url": "https://www.glowingsoft.com/contact-us"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, 92-B Commercial Broadway, DHA Phase 8",
+          "addressLocality": "Lahore",
+          "addressCountry": "PK"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/glowingsoft"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Glowingsoft Technologies",
+        "url": "https://www.glowingsoft.com",
+        "logo": "https://www.glowingsoft.com/logo.png",
+        "image": "https://www.glowingsoft.com/images/hero-home.webp",
+        "description": "Financial infrastructure, enterprise software, and AI-powered business systems for financial institutions, logistics companies, and growing enterprises.",
+        "telephone": "+92-307-7898122",
+        "email": "info@glowingsoft.com",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, 92-B Commercial Broadway, DHA Phase 8",
+          "addressLocality": "Lahore",
+          "addressCountry": "PK"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Glowingsoft Technologies",
+        "url": "https://www.glowingsoft.com",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.glowingsoft.com/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+    </script>
+
+    <!-- Glowingify Tracking Code -->
+    <script>
+      (function() {
+        var script = document.createElement('script');
+        script.src = 'https://glowingify.com/api/track.js';
+        script.setAttribute('data-tracking-code', 'GLW-3D717484218E');
+        script.async = true;
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <!-- Google Analytics — deferred until after load event -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){window.dataLayer.push(arguments);};
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-TY2BFVHP5V');
+      window.addEventListener('load', function() {
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TY2BFVHP5V';
+        s.async = true;
+        document.head.appendChild(s);
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <main class="seo-fallback">
+        <h1>Financial Infrastructure, Enterprise Software &amp; AI-Powered Business Systems</h1>
+        <p>
+          Glowingsoft Technologies builds secure financial infrastructure, enterprise software, and AI-powered business
+          systems for financial institutions, logistics companies, and growing enterprises. We help CEOs, CTOs, and product
+          leaders turn complex financial and operational challenges into reliable, scalable technology — from digital
+          banking and payment platforms to enterprise portals and AI business automation.
+        </p>
+
+        <section>
+          <h2>What We Build</h2>
+          <p>
+            We organize our work around the business problems companies actually face — not technology stacks.
+            Whether you are a fintech startup shipping your first banking product or an enterprise modernising legacy
+            operations, our team has the domain knowledge and engineering discipline to deliver systems that hold up
+            under real transactions and real scale.
+          </p>
+
+          <h3>Financial Infrastructure</h3>
+          <p>
+            Digital banking apps, payment platforms, wallets, and lending systems engineered for security, compliance,
+            and scale. We design and build fintech products the way regulated industries require — from T-PLUS, SomBank's
+            mobile banking app, to payment workflows and financial automation for growing fintech companies.
+          </p>
+
+          <h3>Enterprise Software</h3>
+          <p>
+            Business platforms, customer portals, and internal systems that replace fragile spreadsheets and legacy tools
+            with reliable, purpose-built software designed around how your business actually operates.
+          </p>
+
+          <h3>AI Business Automation</h3>
+          <p>
+            AI assistants, workflow automation, document processing, and intelligent search that eliminate manual work
+            and accelerate operations — integrated into your existing workflows without disrupting day-to-day business.
+          </p>
+
+          <h3>Business Intelligence</h3>
+          <p>
+            Real-time dashboards, transaction reporting, and executive analytics that turn raw operational data into
+            decisions your leadership team can act on.
+          </p>
+
+          <h3>Mobile Platforms</h3>
+          <p>
+            Native iOS and Android applications, as well as cross-platform apps using React Native, built for customers,
+            employees, and enterprise operations — with performance, security, and scalability built in from day one.
+          </p>
+        </section>
+
+        <section>
+          <h2>Why Choose Glowingsoft Technologies?</h2>
+          <p>
+            Glowingsoft Technologies is your trusted partner for building financial infrastructure and enterprise systems.
+            We combine engineering discipline with deep domain understanding of fintech, logistics, and enterprise operations.
+          </p>
+
+          <h3>Financial-Grade Engineering Discipline</h3>
+          <p>
+            We build software the way regulated industries require — rigorous testing, careful architecture, and attention
+            to the details that matter when real money and real data are on the line.
+          </p>
+
+          <h3>Proven Delivery for Complex Systems</h3>
+          <p>
+            From banking apps to fleet management platforms, we have shipped production systems with real users, real
+            transactions, and real operational stakes.
+          </p>
+
+          <h3>Security & Compliance By Design</h3>
+          <p>
+            Privacy, auditability, and compliance are not bolted on after launch — they are built into every system from
+            the first line of code.
+          </p>
+
+          <h3>Built To Scale With You</h3>
+          <p>
+            Whether you are processing a hundred transactions a day or a million, our architecture is designed to grow
+            securely and reliably alongside your business.
+          </p>
+        </section>
+
+        <section>
+          <h2>Industries We Serve</h2>
+          <p>
+            Our primary focus is financial services and logistics — industries where reliability, security, and operational
+            precision are non-negotiable. We also apply the same engineering discipline to enterprise and cross-industry
+            business systems.
+          </p>
+          <ul>
+            <li>Financial Services: Digital Banking, Payment Platforms, Wallet Systems, Lending Platforms, Financial Automation, AI for Finance</li>
+            <li>Logistics & Transportation: Fleet Management, Transport Platforms, Warehouse Systems, Dispatch, AI Route Optimization</li>
+            <li>Cross-Industry Business Solutions: AI Automation, Appointment & Scheduling, Business Intelligence, CRM, Payment & Billing</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Start Your Project with Glowingsoft Technologies</h2>
+          <p>
+            Ready to build secure financial infrastructure, enterprise software, or an AI-powered business system?
+            Contact us today to discuss your project and receive a free consultation with one of our senior engineers.
+          </p>
+          <p>Learn more about how Glowingsoft Technologies can help your business grow:</p>
+          <nav aria-label="Site pages">
+            <ul>
+              <li><a href="/about-us">About Glowingsoft Technologies</a></li>
+              <li><a href="/services">Our Services</a></li>
+              <li><a href="/portfolio">Portfolio</a></li>
+              <li><a href="/contact-us">Contact Us</a></li>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/remote-team">Remote Team</a></li>
+              <li><a href="/staff-augmentation">Staff Augmentation</a></li>
+              <li><a href="/mobile-app-development">Mobile App Development</a></li>
+              <li><a href="/website-development">Web Development</a></li>
+              <li><a href="/ui-ux-design">UI/UX Design</a></li>
+              <li><a href="/seo-marketing">SEO Marketing</a></li>
+              <li><a href="/social-media-marketing">Social Media Marketing</a></li>
+              <li><a href="/artificial-intelligence">Artificial Intelligence</a></li>
+              <li><a href="/machine-learning">Machine Learning</a></li>
+              <li><a href="/quality-assurance">Quality Assurance</a></li>
+              <li><a href="/consulting">Consulting</a></li>
+              <li><a href="/mobile-app-development/android">Android Development</a></li>
+              <li><a href="/mobile-app-development/ios">iOS Development</a></li>
+              <li><a href="/mobile-app-development/react-native">React Native Development</a></li>
+            </ul>
+          </nav>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

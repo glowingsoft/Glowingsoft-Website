@@ -1,0 +1,19 @@
+.expertiseBg {
+    background-image: url('https://cdn.shopify.com/s/files/1/0704/6378/2946/files/Frame_2147226501.png?v=1755754816');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.TrustedByBg {
+    background-image: url('https://cdn.shopify.com/s/files/1/0704/6378/2946/files/Group_1686554888.png?v=1755755820');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.servicesSectionBg {
+    background-image: url('../../assets/images/common/services.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

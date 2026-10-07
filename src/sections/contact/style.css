@@ -1,0 +1,15 @@
+.leftSideBg {
+  background-image: url('https://cdn.shopify.com/s/files/1/0704/6378/2946/files/Frame_2147226505.png?v=1755762479');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+}
+
+.contactUsSectionBg {
+    background-image: url('https://cwtausif.com/gs_images/ContactUs.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

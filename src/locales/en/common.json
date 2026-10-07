@@ -1,0 +1,95 @@
+{
+  "navigation": {
+    "home": "Home",
+    "company": "Company",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "careers": "Careers",
+    "aboutUs": "About Us",
+    "remoteTeam": "Remote Team",
+    "staffAugmentation": "Staff Augmentation"
+  },
+  "buttons": {
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next"
+  },
+  "messages": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "success": "Success!",
+    "notFound": "Page not found"
+  },
+  "language": {
+    "switch": "Switch Language",
+    "english": "English",
+    "arabic": "العربية"
+  },
+  "home": {
+    "hero": {
+      "title": "Welcome to Our Platform",
+      "subtitle": "A professional, modern React application built with TypeScript, Tailwind CSS, and industry best practices.",
+      "description": "Experience the power of modern web development with our cutting-edge platform designed for professionals."
+    },
+    "features": {
+      "title": "Our Features",
+      "subtitle": "Discover what makes us different"
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Join thousands of satisfied customers today"
+    }
+  },
+  "about": {
+    "title": "About Us",
+    "hero": {
+      "title": "About Our Company",
+      "subtitle": "Learn more about our mission, vision, and values"
+    },
+    "mission": {
+      "title": "Our Mission",
+      "description": "We strive to deliver exceptional solutions that empower businesses and individuals to achieve their goals."
+    },
+    "team": {
+      "title": "Our Team",
+      "description": "Meet the talented professionals behind our success"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "hero": {
+      "title": "Get in Touch",
+      "subtitle": "We'd love to hear from you. Send us a message and we'll respond as soon as possible."
+    },
+    "form": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send Message",
+      "placeholder": {
+        "name": "Enter your full name",
+        "email": "Enter your email address",
+        "subject": "Enter subject",
+        "message": "Enter your message"
+      }
+    },
+    "info": {
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email"
+    }
+  },
+  "footer": {
+    "copyright": "© 2025 Glowingsoft. All rights reserved.",
+    "description": "Building the future with innovative solutions"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Toggle theme"
+  }
+}

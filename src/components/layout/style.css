@@ -1,0 +1,38 @@
+.footerBg {
+    background-image: url('../../assets/images/footer/footer-bg.jpg');
+    background-size: cover;
+    background-color: black;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* .headerBg {
+    background: rgba(255, 255, 255, 0.42);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(7.3px);
+    -webkit-backdrop-filter: blur(7.3px);
+} */
+
+.headerBg {
+    position: relative;
+    background: rgba(236, 235, 235, 0.42);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.headerBg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(7.3px);
+    -webkit-backdrop-filter: blur(7.3px);
+    z-index: -1;
+}
+
+@supports not (backdrop-filter: blur(7.3px)) {
+    .headerBg {
+        background: rgba(255, 255, 255, 0.8);
+    }
+}
