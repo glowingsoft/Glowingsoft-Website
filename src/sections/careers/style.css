@@ -1,0 +1,13 @@
+.whyCtaBg {
+    background-image: url('../../assets/images/cta/ctaBg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.applyNowSectionBg {
+    background-image: url('../../assets/images/common/applyNowBg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

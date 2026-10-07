@@ -1,0 +1,162 @@
+/* Horizontally scrollable filter tabs */
+.filter-tabs-scroll {
+    -webkit-overflow-scrolling: touch;
+}
+
+.filter-tab-btn {
+    display: inline-block;
+    min-width: max-content;
+    padding: 0.625rem 2rem;
+    /* py-2.5 px-8 */
+    font-size: 0.875rem;
+    /* text-sm */
+    font-weight: 500;
+    background: #fff;
+    color: #4b5563;
+    /* text-gray-600 */
+    border: none;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.filter-tab-btn:hover {
+    background: #f3f4f6;
+    /* hover:bg-gray-100 */
+}
+
+.filter-tab-btn.active-filter {
+    background: #FFF3F3;
+    color: #000;
+}
+
+/* Hide scrollbar for filter tabs */
+.no-scrollbar {
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+}
+
+.heroSectionBg {
+    background-image: url('https://cdn.shopify.com/s/files/1/0704/6378/2946/files/MacBook_Pro_16__-_50.png?v=1759752793');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.whyCtaBg {
+    background-image: url('../../assets/images/cta/ctaBg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Base card styles with transition */
+.empowering-card {
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Card 1 - Light and Dark backgrounds */
+.empoweringCard1 {
+    background-image: url('../../assets/images/empowering/img1.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.empoweringCard1:hover {
+    background-image: url('../../assets/images/empowering/img1dark.png');
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Card 2 - Light and Dark backgrounds */
+.empoweringCard2 {
+    background-image: url('../../assets/images/empowering/img2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.empoweringCard2:hover {
+    background-image: url('../../assets/images/empowering/img2dark.png');
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Card 3 - Light and Dark backgrounds */
+.empoweringCard3 {
+    background-image: url('../../assets/images/empowering/img3.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.empoweringCard3:hover {
+    background-image: url('../../assets/images/empowering/img3dark.png');
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Alternative approach using pseudo-elements for smoother transition */
+.empowering-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: inherit;
+    z-index: -1;
+}
+
+.empoweringCard1::before {
+    background-image: url('../../assets/images/empowering/img1dark.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.empoweringCard2::before {
+    background-image: url('../../assets/images/empowering/img2dark.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.empoweringCard3::before {
+    background-image: url('../../assets/images/empowering/img3dark.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.empowering-card:hover::before {
+    opacity: 1;
+}
+
+/* Enhanced hover effects for buttons inside cards */
+/* .empowering-card:hover .button button {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+} */
+
+/* Curve animation styles */
+.curve-underline path {
+    stroke-dasharray: 400;
+    /* Adjust to your path length */
+    stroke-dashoffset: 400;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.curve-underline.animated path {
+    stroke-dashoffset: 0;
+}

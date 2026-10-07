@@ -1,0 +1,116 @@
+/* HeroSection section background (fallback color) */
+.hero-section-bg {
+    background-color: #0a0a0a;
+}
+
+/* HeroSection image optimization styles */
+.hero-image-placeholder {
+    background: linear-gradient(120deg, #232526 0%, #414345 100%);
+    filter: blur(12px);
+    transition: opacity 0.5s;
+    opacity: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-image-placeholder--hidden {
+    opacity: 0;
+}
+
+.hero-image-bg {
+    opacity: 0;
+    transition: opacity 0.7s;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.hero-image-bg--visible {
+    opacity: 1;
+}
+
+.seoBg {
+    background-image: url('../../assets/images/common/seo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.lookingTransformBg {
+    background-image: url('../../assets/images/common/buildYourDream.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* .webDevelopmentBg {
+    background-image: url('https://cwtausif.com/gs_images/webDevelopment.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mobileDevelopmentBg {
+    background-image: url('https://cwtausif.com/gs_images/mobileDevelopment.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.uiuxBg {
+    background-image: url('https://cwtausif.com/gs_images/uiux.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.socialMediaBg {
+    background-image: url('https://cwtausif.com/gs_images/socialMedia.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.qaBg {
+    background-image: url('https://cwtausif.com/gs_images/qa.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.consultingBg {
+    background-image: url('https://cwtausif.com/gs_images/consulting.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.dataScienceBg {
+    background-image: url('https://cwtausif.com/gs_images/dataScience.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mlBg {
+    background-image: url('https://cwtausif.com/gs_images/machineLearning.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.aiBg {
+    background-image: url('https://cwtausif.com/gs_images/ai.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+} */

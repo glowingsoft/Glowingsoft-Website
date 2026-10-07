@@ -1,0 +1,137 @@
+Options -MultiViews
+RewriteEngine On
+
+# ── 1. Force HTTPS on dev (no www redirect) ──────────────────────────────────
+RewriteCond %{HTTP_HOST} ^dev\.glowingsoft\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://dev.glowingsoft.com/$1 [L,R=301]
+
+# ── Stop here for dev (skip production redirect below) ───────────────────────
+RewriteCond %{HTTP_HOST} ^dev\.glowingsoft\.com$ [NC]
+RewriteRule ^ - [L]
+
+# ── 2. Production only: force HTTPS + www ────────────────────────────────────
+RewriteCond %{HTTP_HOST} ^glowingsoft\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.glowingsoft\.com$ [NC]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^glowingsoft\.com$ [NC]
+RewriteRule ^(.*)$ https://www.glowingsoft.com/$1 [L,R=301]
+
+# ── 3. Alias redirects (canonical consolidation) ─────────────────────────────
+RedirectMatch 301 ^/about/?$ https://www.glowingsoft.com/about-us
+RedirectMatch 301 ^/contact/?$ https://www.glowingsoft.com/contact-us
+
+# ── 4. React SPA – serve index.html ONLY for known dynamic client-routes ─────
+#    (all other static routes are pre-rendered to real dist/<route>/index.html
+#    files and are served directly by Apache; anything that matches neither
+#    now falls through to a genuine HTTP 404 instead of a soft 200.)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(blog/[^/]+|job-details/[^/]+|case-study/[^/]+)/?$ /index.html [L]
+
+# ── 4b. Real 404s for everything else ────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ── 5. Gzip compression ───────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/woff2
+  AddOutputFilterByType DEFLATE application/font-woff
+  AddOutputFilterByType DEFLATE application/font-woff2
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE font/otf
+  AddOutputFilterByType DEFLATE application/manifest+json
+  AddOutputFilterByType DEFLATE image/x-icon
+</IfModule>
+
+# ── 6. Brotli compression (if available) ─────────────────────────────────────
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml font/woff font/woff2 font/ttf font/otf application/manifest+json image/x-icon
+</IfModule>
+
+# ── 7. Browser caching ────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Hashed assets (JS/CSS) – immutable, 1 year
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType application/javascript    "access plus 1 year"
+  ExpiresByType application/x-javascript "access plus 1 year"
+  # Images – 1 year
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/jpg                 "access plus 1 year"
+  ExpiresByType image/gif                 "access plus 1 year"
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/avif                "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+  # Fonts – 1 year
+  ExpiresByType font/woff                 "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType application/font-woff     "access plus 1 year"
+  ExpiresByType application/font-woff2    "access plus 1 year"
+  # HTML – always revalidate
+  ExpiresByType text/html                 "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Immutable cache for content-hashed assets
+  <FilesMatch "\.(js|css|woff|woff2|webp|avif|png|jpg|jpeg|gif|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # No-cache for HTML so the latest index.html is always fetched
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
+# ── 8. Correct MIME types ─────────────────────────────────────────────────────
+AddType application/javascript    .js
+AddType text/css                  .css
+AddType image/svg+xml             .svg
+AddType application/json          .json
+AddType font/woff                 .woff
+AddType font/woff2                .woff2
+AddType image/webp                .webp
+AddType image/avif                .avif
+
+# ── 9. Security headers ───────────────────────────────────────────────────────
+# "always" so these are sent on error responses (e.g. the 404 page) too.
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Allowlist reflects the third-party hosts actually loaded at runtime:
+  # Google Tag Manager/Analytics, the Glowingify tracker + API, Tawk.to live
+  # chat (including its avatar images, served from its S3 bucket rather than
+  # a tawk.to domain), Google Fonts, the cwtausif.com media CDN, cdn.shopify.com
+  # (footer social icons + a couple of service-page illustrations), Google
+  # reCAPTCHA Enterprise (contact form spam protection — script + widget
+  # iframe) plus its www.google.com/pagead remarketing pixel, images.unsplash.com
+  # (blog post template images), and randomuser.me / ui-avatars.com (placeholder
+  # client avatars in the homepage/contact-page orbital-clients widget —
+  # src/components/common/ContactUs.tsx and OrbitalClient.tsx). NOTE: Google's
+  # remarketing pixel can also load from country-code domains (e.g.
+  # www.google.com.pk) depending on visitor location — only www.google.com is
+  # allowlisted here, so that pixel may still be silently blocked for some
+  # visitors. Low priority to fully chase since it's an ads-tracking pixel,
+  # not user-facing functionality. 'unsafe-inline' is required for the
+  # bootstrap scripts/styles in index.html and React inline styles — there is
+  # no per-request nonce available on static hosting.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://glowingify.com https://tawk.to https://*.tawk.to https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com https://tawk.to https://*.tawk.to; img-src 'self' data: https://cwtausif.com https://cdn.shopify.com https://images.unsplash.com https://www.google-analytics.com https://www.googletagmanager.com https://tawk.to https://*.tawk.to https://randomuser.me https://ui-avatars.com https://www.google.com https://s3.amazonaws.com; connect-src 'self' https://glowingify.com https://www.google-analytics.com https://analytics.google.com https://www.google.com https://ad.doubleclick.net https://tawk.to https://*.tawk.to wss://*.tawk.to https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; frame-src https://tawk.to https://*.tawk.to https://www.google.com https://recaptcha.google.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+</IfModule>

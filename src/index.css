@@ -1,0 +1,78 @@
+/* DynamicHeading SVG styles */
+.dynamic-heading-underline {
+  overflow: visible;
+}
+
+.dynamic-heading-path {
+  /* These will be set via JS/data attributes for dynamic values */
+}
+
+/* Animation keyframes will be injected via <style> in the component for uniqueness */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: 255 255 255;
+    --color-foreground: 15 23 42;
+    --color-card: 255 255 255;
+    --color-card-foreground: 15 23 42;
+    --color-primary: 213 0 0;
+    --color-primary-foreground: 255 255 255;
+    --color-secondary: 248 249 250;
+    --color-secondary-foreground: 33 37 41;
+    --color-accent: 248 249 250;
+    --color-accent-foreground: 33 37 41;
+    --color-muted: 233 236 239;
+    --color-muted-foreground: 73 80 87;
+    --color-border: 222 226 230;
+    --color-input: 248 249 250;
+    --color-ring: 220 53 69;
+    --color-success: 40 167 69;
+    --color-success-foreground: 255 255 255;
+    --color-warning: 255 193 7;
+    --color-warning-foreground: 15 23 42;
+    --color-error: 220 53 69;
+    --color-error-foreground: 255 255 255;
+  }
+
+  .dark {
+    --color-background: 33 37 41;
+    --color-foreground: 255 255 255;
+    --color-card: 52 58 64;
+    --color-card-foreground: 255 255 255;
+    --color-primary: 213 0 0;
+    --color-primary-foreground: 255 255 255;
+    --color-secondary: 108 117 125;
+    --color-secondary-foreground: 255 255 255;
+    --color-accent: 52 58 64;
+    --color-accent-foreground: 255 255 255;
+    --color-muted: 73 80 87;
+    --color-muted-foreground: 173 181 189;
+    --color-border: 52 58 64;
+    --color-input: 52 58 64;
+    --color-ring: 220 53 69;
+    --color-success: 40 167 69;
+    --color-success-foreground: 255 255 255;
+    --color-warning: 255 193 7;
+    --color-warning-foreground: 15 23 42;
+    --color-error: 220 53 69;
+    --color-error-foreground: 255 255 255;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', Arial, sans-serif;
+  }
+
+  .font-righteous {
+    font-family: 'Righteous', cursive !important;
+  }
+}

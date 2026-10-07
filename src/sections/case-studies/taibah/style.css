@@ -1,0 +1,44 @@
+.taibah-page {
+  --taibah-primary: #1f9d4e;
+  --taibah-accent: #2fae4e;
+  --taibah-heading: #0e2a1a;
+  --taibah-text: #3d4f45;
+  --taibah-muted: #71847a;
+  --taibah-border: #d9ecdf;
+  --taibah-bg-green: #eefbf1;
+  --taibah-bg-gold: #fbf8ee;
+}
+
+.taibah-green-gradient {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(47, 174, 78, 0.06), transparent 34%),
+    linear-gradient(135deg, #ffffff 0%, #f6fbf7 100%);
+}
+
+.taibah-section-blend {
+  box-shadow:
+    inset 0 120px 100px -80px rgba(255, 255, 255, 0.95),
+    inset 0 -120px 100px -80px rgba(255, 255, 255, 0.95);
+}
+
+.taibah-blend-top {
+  box-shadow: inset 0 120px 100px -80px rgba(255, 255, 255, 0.95);
+}
+
+.taibah-blend-bottom {
+  box-shadow: inset 0 -120px 100px -80px rgba(255, 255, 255, 0.95);
+}
+
+.taibah-hero-bg {
+  background-color: var(--taibah-bg-green);
+  background-image: radial-gradient(circle at 15% 15%, rgba(47, 174, 78, 0.12), transparent 40%), linear-gradient(160deg, #eefbf1 0%, #f5fbf3 60%, #ffffff 100%);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+
+.taibah-mockup-fade {
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+}

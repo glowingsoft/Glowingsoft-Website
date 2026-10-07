@@ -1,0 +1,13 @@
+.buildYourDreamSectionBg {
+    background-image: url('../../assets/images/common/buildYourDream.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.whatYourGetSectionBg {
+    background-image: url('../../assets/images/common/whatYouGet.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

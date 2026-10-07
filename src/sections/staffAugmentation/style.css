@@ -1,0 +1,20 @@
+.whyCtaBg {
+    background-image: url('../../assets/images/cta/ctaBg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.staffAugmentationContactBg {
+    background-image: url('https://cdn.shopify.com/s/files/1/0704/6378/2946/files/Frame_2147226582.png?v=1755771587');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.staffSectionBg {
+    background-image: url('https://cwtausif.com/gs_images/staff.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

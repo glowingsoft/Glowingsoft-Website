@@ -1,0 +1,469 @@
+/* Container Styles */
+.orbital-clients-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* min-height: 100vh; */
+  width: 100%;
+  overflow: hidden;
+  background-color: #000000;
+  padding: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .orbital-clients-container {
+    padding: 1rem;
+  }
+}
+
+/* Background Styles */
+.background-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+}
+
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Logo Watermark */
+.logo-watermark {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.1;
+}
+
+.logo-text {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+@media (min-width: 640px) {
+  .logo-text {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .logo-text {
+    font-size: 4.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logo-text {
+    font-size: 6rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .logo-text {
+    font-size: 8rem;
+  }
+}
+
+/* Orbits Wrapper */
+.orbits-wrapper {
+  position: relative;
+  z-index: 20;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 90vw;
+}
+
+@media (min-width: 640px) {
+  .orbits-wrapper {
+    max-width: 56rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbits-wrapper {
+    max-width: 64rem;
+  }
+}
+
+/* Orbit Styles */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid #374151;
+  pointer-events: none;
+}
+
+/* Default z-index for orbits - REMOVED fixed z-index */
+.orbit-1 {
+  width: min(180px, 35vw);
+  height: min(180px, 35vw);
+  z-index: 3;
+}
+
+.orbit-2 {
+  width: min(320px, 60vw);
+  height: min(320px, 60vw);
+  z-index: 2;
+}
+
+.orbit-3 {
+  width: min(460px, 85vw);
+  height: min(460px, 85vw);
+  z-index: 1;
+}
+
+/* CRITICAL: When a client in ANY orbit is hovered, that orbit goes to top */
+.orbit.is-hovered-orbit {
+  z-index: 9999 !important;
+}
+
+@media (min-width: 640px) {
+  .orbit-1 {
+    width: min(300px, 40vw);
+    height: min(300px, 40vw);
+  }
+
+  .orbit-2 {
+    width: min(500px, 65vw);
+    height: min(500px, 65vw);
+  }
+
+  .orbit-3 {
+    width: min(700px, 90vw);
+    height: min(700px, 90vw);
+  }
+}
+
+/* Client Wrapper */
+.client-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  pointer-events: all;
+  z-index: 50;
+}
+
+/* When ANY popup is open, ALL non-hovered client wrappers go to background */
+.orbits-wrapper.has-hovered-client .client-wrapper:not(.is-hovered) {
+  z-index: 1 !important;
+}
+
+/* Hovered client wrapper gets maximum z-index */
+.client-wrapper.is-hovered {
+  z-index: 10000 !important;
+}
+
+/* Orbit 1 Animation */
+.orbit-1-wrapper {
+  animation: orbit1 25s linear infinite;
+  transform: rotate(var(--angle)) translate(min(90px, 17.5vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+}
+
+/* Orbit 2 Animation */
+.orbit-2-wrapper {
+  animation: orbit2 30s linear infinite;
+  transform: rotate(var(--angle)) translate(min(160px, 30vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+}
+
+/* Orbit 3 Animation */
+.orbit-3-wrapper {
+  animation: orbit3 35s linear infinite;
+  transform: rotate(var(--angle)) translate(min(230px, 42.5vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+}
+
+@media (min-width: 640px) {
+  .orbit-1-wrapper {
+    transform: rotate(var(--angle)) translate(min(150px, 20vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  }
+
+  .orbit-2-wrapper {
+    transform: rotate(var(--angle)) translate(min(250px, 32.5vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  }
+
+  .orbit-3-wrapper {
+    transform: rotate(var(--angle)) translate(min(350px, 45vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  }
+}
+
+/* Client Item */
+.client-item {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover Glow Effect */
+.hover-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background-color: #dc2626;
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 0.3s;
+}
+
+.client-item:hover .hover-glow {
+  opacity: 0.5;
+}
+
+/* Client Avatar */
+.client-avatar {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #1f2937;
+  transition: all 0.3s;
+  border: 3px solid #d50101;
+  z-index: 1;
+}
+
+.client-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 15px -3px rgba(213, 1, 1, 0.5);
+}
+
+@media (min-width: 640px) {
+  .client-avatar {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .client-avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .client-avatar {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+/* Client Image */
+.client-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Popup Container */
+.popup-container {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  z-index: 10001 !important;
+  width: 200px;
+  max-width: 80vw;
+  pointer-events: none;
+  animation: fadeInFromTop 0.3s ease-out;
+}
+
+/* Popup position below (for top area clients) */
+.popup-container.show-below {
+  bottom: auto;
+  top: calc(100% + 12px);
+  animation: fadeInFromBottom 0.3s ease-out;
+}
+
+@media (min-width: 640px) {
+  .popup-container {
+    width: 224px;
+  }
+}
+
+/* Popup Content */
+.popup-content {
+  background: linear-gradient(to bottom right, #111827, #1f2937);
+  color: white;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid #374151;
+}
+
+@media (min-width: 640px) {
+  .popup-content {
+    padding: 1rem;
+  }
+}
+
+/* Popup Text Styles */
+.client-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .client-name {
+    font-size: 1rem;
+  }
+}
+
+.client-role {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #d1d5db;
+}
+
+@media (min-width: 768px) {
+  .client-role {
+    font-size: 0.875rem;
+  }
+}
+
+.client-company {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #d50101;
+}
+
+@media (min-width: 768px) {
+  .client-company {
+    font-size: 0.875rem;
+  }
+}
+
+.client-description {
+  margin-top: 0.5rem;
+  border-top: 1px solid #374151;
+  padding-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Popup Arrow - Default (pointing down when popup is above) */
+.popup-arrow {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: -1px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #1f2937;
+}
+
+/* Arrow pointing up when popup is below */
+.popup-container.show-below .popup-arrow {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: -1px;
+  border-top: none;
+  border-bottom: 6px solid #1f2937;
+}
+
+/* Animations */
+@keyframes fadeInFromTop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes orbit1 {
+  from {
+    transform: rotate(var(--angle)) translate(min(90px, 17.5vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translate(min(90px, 17.5vw)) rotate(calc(-1 * (var(--angle) + 360deg))) translate(-50%, -50%);
+  }
+}
+
+@keyframes orbit2 {
+  from {
+    transform: rotate(var(--angle)) translate(min(160px, 30vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translate(min(160px, 30vw)) rotate(calc(-1 * (var(--angle) + 360deg))) translate(-50%, -50%);
+  }
+}
+
+@keyframes orbit3 {
+  from {
+    transform: rotate(var(--angle)) translate(min(230px, 42.5vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translate(min(230px, 42.5vw)) rotate(calc(-1 * (var(--angle) + 360deg))) translate(-50%, -50%);
+  }
+}
+
+@media (min-width: 640px) {
+  @keyframes orbit1 {
+    from {
+      transform: rotate(var(--angle)) translate(min(150px, 20vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+    }
+
+    to {
+      transform: rotate(calc(var(--angle) + 360deg)) translate(min(150px, 20vw)) rotate(calc(-1 * (var(--angle) + 360deg))) translate(-50%, -50%);
+    }
+  }
+
+  @keyframes orbit2 {
+    from {
+      transform: rotate(var(--angle)) translate(min(250px, 32.5vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+    }
+
+    to {
+      transform: rotate(calc(var(--angle) + 360deg)) translate(min(250px, 32.5vw)) rotate(calc(-1 * (var(--angle) + 360deg))) translate(-50%, -50%);
+    }
+  }
+
+  @keyframes orbit3 {
+    from {
+      transform: rotate(var(--angle)) translate(min(350px, 45vw)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+    }
+
+    to {
+      transform: rotate(calc(var(--angle) + 360deg)) translate(min(350px, 45vw)) rotate(calc(-1 * (var(--angle) + 360deg))) translate(-50%, -50%);
+    }
+  }
+}
