@@ -512,17 +512,6 @@ export const testimonials: Testimonial[] = [
     avatar: foxnoxClient,
     companyLogo: foxnoxLogo,
   },
-  {
-    id: 6,
-    name: 'David',
-    role: 'CEO of Journey',
-    company: 'Journey',
-    content:
-      'Tausif was more than just a developer. He truly cared about the success of my project. He consistently delivered high-quality work, communicated clearly, and always looked for ways to improve the app. You can tell he takes pride in what he builds, and that made all the difference. I’d highly recommend working with him and hope to again in the future',
-    avatar: JourneyClient,
-    companyLogo: JourneyLogo,
-    testimonialVideo: 'https://www.w3schools.com/html/mov_bbb.mp4',
-  },
 ];
 
 export const customClients = [
@@ -531,8 +520,6 @@ export const customClients = [
     name: 'Sebastian Boehner',
     role: 'Founder & CEO',
     company: 'Accounty SaaS',
-    content:
-      'Tausif and his team have been instrumental in bringing my long-term vision of a complete accounting system to life. They took the time to thoroughly understand my requirements and ensured that every module was delivered to meet expectations. Despite the complexity of the project, the team executed it seamlessly, and I’m very satisfied with the outcome. I will now be using the system and look forward to returning for future enhancements and ongoing support',
     image: accountyClient,
     companyLogo: accountyLogo,
   },
@@ -541,8 +528,6 @@ export const customClients = [
     name: 'Muhammad Al Shaibi',
     role: 'Founder & CEO',
     company: 'Naseej',
-    content:
-      'I am very impressed with their professionalism and mainly how friendly they are, it was not only about business, we built a relationship as well. They completed the project successfully, on time, and with quality, while guiding me and suggesting for me better options instead of just sticking blindly to what I requested. I plan to work with them in the near future again. I highly recommend them for any future work',
     image: naseejClient,
     companyLogo: naseejLogo,
   },
@@ -551,8 +536,6 @@ export const customClients = [
     name: 'Arturo Elias Slim',
     role: 'Founder & CEO',
     company: 'Serenity AI',
-    content:
-      'Tausif and GlowingSoft Technologies deliver exceptional full-stack development services. Their expertise in both front-end and back-end technologies ensures smooth, dynamic solutions. The team is highly professional, providing innovative and efficient results. Their commitment to quality makes them stand out in the tech industry. Also the team is amazing with everything they have done, all the meetings, and availability always. The best team I have work with! Mobile App development',
     image: serenityClient,
     companyLogo: seranityLogo,
     // testimonialVideo: 'https://www.w3schools.com/html/mov_bbb.mp4',
@@ -562,8 +545,6 @@ export const customClients = [
     name: 'Maria Tan',
     role: 'Founder & CEO',
     company: 'Angelsbond',
-    content:
-      'What a fantastic experience working with Tausif and his team! Tausif was always responsive, full of creative suggestions, and truly cared about making the project better. I really appreciate how accommodating he was even when something was technically out of scope, he helped find smart workarounds so we could still move forward. Tausif’s dedication, flexibility and very skilled team made a real difference in bringing this vision to life. Thank you all for being such a valuable part of the journey and I’m excited to work on more projects together. Highly recommend!!!',
     image: angelsbondClient,
     companyLogo: angelsbond,
   },
@@ -572,8 +553,6 @@ export const customClients = [
     name: 'Vern Samuels',
     role: 'Founder & CEO',
     company: 'Borrow',
-    content:
-      'Tausif and his team at Glowingsoft Technologies are highly professional and skilled. They handled both my mobile app and web development projects with great attention to detail and delivered everything on time. Communication throughout the process was smooth and efficient. I truly appreciate their dedication and expertise. I highly recommend them and look forward to working together again in the future',
     image: borrowClient,
     companyLogo: borrow,
     // testimonialVideo: 'https://www.w3schools.com/html/mov_bbb.mp4',
@@ -583,8 +562,6 @@ export const customClients = [
     name: 'Caleb',
     role: 'CEO of Foxnox',
     company: 'Foxnox',
-    content:
-      'Tausif was more than just a developer. He truly cared about the success of my project. He consistently delivered high-quality work, communicated clearly, and always looked for ways to improve the app. You can tell he takes pride in what he builds, and that made all the difference. I’d highly recommend working with him and hope to again in the future',
     image: foxnoxClient,
     companyLogo: foxnoxLogo,
   },
@@ -593,8 +570,6 @@ export const customClients = [
     name: 'David',
     role: 'CEO of Journey',
     company: 'Journey',
-    content:
-      'Tausif was more than just a developer. He truly cared about the success of my project. He consistently delivered high-quality work, communicated clearly, and always looked for ways to improve the app. You can tell he takes pride in what he builds, and that made all the difference. I’d highly recommend working with him and hope to again in the future',
     image: JourneyClient,
     companyLogo: JourneyLogo,
     testimonialVideo: 'https://www.w3schools.com/html/mov_bbb.mp4',
@@ -604,8 +579,6 @@ export const customClients = [
     name: 'Arturo Elias Slim',
     role: 'Founder & CEO',
     company: 'Serenity AI',
-    content:
-      'Tausif and GlowingSoft Technologies deliver exceptional full-stack development services. Their expertise in both front-end and back-end technologies ensures smooth, dynamic solutions. The team is highly professional, providing innovative and efficient results. Their commitment to quality makes them stand out in the tech industry. Also the team is amazing with everything they have done, all the meetings, and availability always. The best team I have work with! Mobile App development',
     image: serenityClient,
     companyLogo: seranityLogo,
     // testimonialVideo: 'https://www.w3schools.com/html/mov_bbb.mp4',
@@ -615,8 +588,6 @@ export const customClients = [
     name: 'Sebastian Boehner',
     role: 'Founder & CEO',
     company: 'Accounty SaaS',
-    content:
-      'Tausif and his team have been instrumental in bringing my long-term vision of a complete accounting system to life. They took the time to thoroughly understand my requirements and ensured that every module was delivered to meet expectations. Despite the complexity of the project, the team executed it seamlessly, and I’m very satisfied with the outcome. I will now be using the system and look forward to returning for future enhancements and ongoing support',
     image: accountyClient,
     companyLogo: accountyLogo,
   },

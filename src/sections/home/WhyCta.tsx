@@ -21,7 +21,7 @@ export default function WhyCta() {
           <div className="flex flex-col items-center justify-between md:flex-row">
             <div>
               <h3 className="mb-5 text-center font-righteous text-2xl leading-9 tracking-wide sm:text-start sm:tracking-normal md:text-3xl lg:text-4xl">
-                Why{' '}
+                Build with{' '}
                 <DynamicHeading
                   text="Glowingsoft"
                   className="text-2xl tracking-wide text-white sm:tracking-normal md:text-3xl lg:text-4xl"

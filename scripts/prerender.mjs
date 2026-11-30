@@ -205,21 +205,19 @@ function cleanHtml(html) {
 async function prerenderRoute(page, route) {
   const url = `${BASE}${route}`;
 
-  // Heavier pages (e.g. /portfolio, which also renders the home page's full
-  // image grid) can occasionally miss a 30s networkidle0 window under load —
-  // 45s gives them headroom without slowing down the common case much.
-  await page.goto(url, { waitUntil: 'networkidle0', timeout: 45_000 });
-  await page
-    .waitForFunction(
-      () => {
-        const robots = document.querySelector('meta[name="robots"]');
-        return robots !== null;
-      },
-      { timeout: 10_000 },
-    )
-    .catch(() => {
-      console.warn(`    ⚠ meta wait timed out for ${route} — capturing anyway`);
-    });
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  await page.waitForFunction(
+    () => {
+      const main = document.querySelector('#root main:not(.seo-fallback)');
+      return (
+        document.querySelector('meta[name="robots"]') !== null &&
+        main !== null &&
+        main.textContent.trim().length > 0 &&
+        main.querySelector('.loading-wave') === null
+      );
+    },
+    { timeout: 15_000 },
+  );
 
   const rawHtml = await page.content();
   const html = cleanHtml(rawHtml);
@@ -246,15 +244,14 @@ async function prerenderRoute(page, route) {
 async function prerender404(page) {
   const url = `${BASE}/__unmatched-route-for-404-capture__`;
 
-  await page.goto(url, { waitUntil: 'networkidle0', timeout: 30_000 });
-  await page
-    .waitForFunction(
-      () => document.querySelector('meta[name="robots"]') !== null,
-      { timeout: 10_000 },
-    )
-    .catch(() => {
-      console.warn('    ⚠ meta wait timed out for 404 page — capturing anyway');
-    });
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+  await page.waitForFunction(
+    () => {
+      const root = document.querySelector('#root');
+      return root !== null && !root.querySelector('.seo-fallback') && root.querySelector('h1') !== null;
+    },
+    { timeout: 15_000 },
+  );
 
   const html = cleanHtml(await page.content());
   writeFileSync(join(DIST, '404.html'), html, 'utf-8');

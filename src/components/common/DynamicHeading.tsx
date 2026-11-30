@@ -16,7 +16,7 @@ const DynamicHeading = ({
   text,
   className = '',
   underlineClassName = '',
-  tag = 'h2',
+  tag = 'span',
   strokeWidth = '3',
   strokeColor = '#ffffff',
   underlineOffset = '4px',
@@ -54,7 +54,7 @@ const DynamicHeading = ({
   const curvePath = `M 0,${svgHeight / 2 + curveHeight / 2} Q ${textWidth / 2},${svgHeight / 2 - curveHeight / 2} ${textWidth},${svgHeight / 2 + curveHeight / 2}`;
 
   return (
-    <div className="relative inline-block">
+    <span className="relative inline-block">
       {React.createElement(
         tag,
         {
@@ -87,18 +87,9 @@ const DynamicHeading = ({
               data-animation={`drawLine-${text.replace(/\s+/g, '-').toLowerCase()} ${animationDuration} ease-out forwards`}
             />
           </svg>
-          <style>
-            {`
-              @keyframes drawLine-${text.replace(/\s+/g, '-').toLowerCase()} {
-                to {
-                  stroke-dashoffset: 0;
-                }
-              }
-            `}
-          </style>
         </>
       )}
-    </div>
+    </span>
   );
 };
 

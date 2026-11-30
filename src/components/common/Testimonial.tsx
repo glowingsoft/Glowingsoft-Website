@@ -37,7 +37,7 @@ export default function TestimonialSlider({
   };
 
   const settings = {
-    infinite: true,
+    infinite: false,
     slidesToShow: slidesToShow,
     slidesToScroll: 1,
     autoplay: true,

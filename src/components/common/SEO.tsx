@@ -49,7 +49,7 @@ type SeoConfig = {
 
 const seoByPath: Record<string, SeoConfig> = {
   '/': {
-    title: 'Fintech, Banking and Enterprise Software Development | Glowingsoft',
+    title: 'Fintech & Enterprise Software Development | Glowingsoft',
     description:
       'Glowingsoft builds secure digital banking, payment systems, and AI-powered enterprise software for financial institutions and growing enterprises.',
     canonical: `${SITE_URL}/`,
