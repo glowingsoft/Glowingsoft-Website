@@ -1,120 +1,148 @@
-const TermsView = () => {
-  return (
-    <>
-      <section className="bg-[#FFF3F3]">
-        <div className="mx-auto min-h-screen max-w-5xl px-4 py-28 sm:px-6">
-          <h2 className="poppin text-3xl font-bold tracking-wide lg:text-4xl">
-            Terms & Condition - Glowingsoft Technologies
-          </h2>
-          <p className="mb-4 mt-3">
-            At Glowingsoft Technologies, we are committed to protecting your
-            privacy. We understand that your personal information is important
-            to you, and we take our responsibility to safeguard it seriously.
-            This Privacy Policy outlines how we collect, use, and protect your
-            information.
-          </p>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            What Information Do We Collect?
-          </h2>
-          <p className="mb-4">
-            We collect information from our customers and users to provide and
-            improve our services. This information may include:
-          </p>
-          <ul className="mb-4 list-inside list-disc">
-            <li>
-              <strong>Contact Information:</strong> Your name, email address,
-              and phone number. This helps us communicate with you about your
-              account and provide support.
-            </li>
-            <li>
-              <strong>Billing Information:</strong> Your credit card or bank
-              account details to process payments for our products and services.
-            </li>
-            <li>
-              <strong>Technical Information:</strong> Your IP address, device
-              type, and operating system. We use this information to improve our
-              website and troubleshoot any issues.
-            </li>
-            <li>
-              <strong>Usage Data:</strong> Information about the pages you visit
-              and the services you use on our website. This helps us understand
-              how our services are being used and enhance your user experience.
-            </li>
-          </ul>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            How Do We Use Your Information?
-          </h2>
-          <p className="mb-4">We use the information we collect to:</p>
-          <ul className="mb-4 list-inside list-disc">
-            <li>Provide and manage our services</li>
-            <li>
-              Process transactions and send you related information, including
-              purchase confirmations and invoices
-            </li>
-            <li>
-              Send you technical notices, updates, security alerts, and support
-              messages
-            </li>
-            <li>Improve our website, services, and customer experience</li>
-            <li>Protect our users from fraud and abuse</li>
-          </ul>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            Do We Share Your Information with Third Parties?
-          </h2>
-          <p className="mb-4">
-            We do not share your information with third parties except in the
-            following cases:
-          </p>
-          <ul className="mb-4 list-inside list-disc">
-            <li>
-              <strong>With Your Consent:</strong> We will share your information
-              with third parties if you give us explicit consent to do so.
-            </li>
-            <li>
-              <strong>Compliance with Legal Requirements:</strong> We may
-              disclose your information if required to do so by law or in
-              response to a legal request, such as a subpoena or court order.
-            </li>
-            <li>
-              <strong>Protection Against Fraud:</strong> We may share
-              information to protect our users from fraud and abuse, such as
-              reporting fraudulent activities to law enforcement.
-            </li>
-          </ul>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            How Do We Protect Your Information?
-          </h2>
-          <p className="mb-4">
-            We take reasonable measures to protect your information from
-            unauthorized access, use, or disclosure. However, please be aware
-            that no security measures are perfect, and we cannot guarantee the
-            absolute security of your information.
-          </p>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            Changes to This Privacy Policy
-          </h2>
-          <p className="mb-4">
-            We may update this Privacy Policy from time to time. If we make
-            changes, we will notify you by posting the updated policy on our
-            website. We encourage you to review this Privacy Policy periodically
-            to stay informed about how we are protecting your information.
-          </p>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">Contact Us</h2>
-          <p className="mb-4">
-            If you have any questions or concerns about this Privacy Policy,
-            please contact us at{' '}
-            <a
-              className="underline underline-offset-2"
-              href="mailto:info@glowingsoft.com"
-              target="_blank"
-            >
-              info@glowingsoft.com
-            </a>
-          </p>
-        </div>
-      </section>
-    </>
-  );
-};
+import { Link } from 'react-router-dom';
+import LegalDocumentLayout, { type LegalSection } from './LegalDocumentLayout';
+
+const termsSections: LegalSection[] = [
+  {
+    id: 'scope',
+    title: 'About these terms',
+    content: (
+      <p>
+        These terms govern your access to and use of the Glowingsoft Technologies website. They
+        cover the website itself, not the delivery of a software project or other professional
+        services. A project proposal or signed agreement may set separate terms for that work.
+      </p>
+    ),
+  },
+  {
+    id: 'website-use',
+    title: 'Using this website',
+    content: (
+      <>
+        <p>
+          You may use this website for lawful purposes and in a way that does not disrupt it or
+          prevent others from using it. You agree not to:
+        </p>
+        <ul>
+          <li>access the website or its systems without authorization;</li>
+          <li>introduce malicious code, interfere with security, or disrupt the service;</li>
+          <li>misrepresent your identity or use the website to violate another person&apos;s rights.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 'service-enquiries',
+    title: 'Service enquiries and project agreements',
+    content: (
+      <p>
+        Sending an enquiry through this website does not, by itself, create a client relationship
+        or require either party to start a project. Project scope, fees, delivery, ownership,
+        confidentiality, data handling, warranties, and other service terms should be set out in a
+        separate written agreement signed by the relevant parties.
+      </p>
+    ),
+  },
+  {
+    id: 'submissions',
+    title: 'Information you submit',
+    content: (
+      <p>
+        When you submit information, you confirm that you are permitted to share it and that it is
+        accurate to the best of your knowledge. Please do not send passwords, payment-card details,
+        confidential material, or sensitive personal information through a general contact form
+        unless Glowingsoft has arranged a suitable secure channel with you. Information submitted
+        through the website is handled as described in our{' '}
+        <Link to="/privacy-policy">Privacy Policy</Link>.
+      </p>
+    ),
+  },
+  {
+    id: 'intellectual-property',
+    title: 'Website content and intellectual property',
+    content: (
+      <p>
+        Unless stated otherwise, the website and its content, including text, designs, graphics,
+        and branding, belong to Glowingsoft Technologies or its licensors. You may view and use
+        the content to learn about our services. Other copying, commercial reuse, or distribution
+        requires prior permission, except where applicable law permits it.
+      </p>
+    ),
+  },
+  {
+    id: 'third-party',
+    title: 'Third-party websites and services',
+    content: (
+      <p>
+        This website may link to third-party websites or services. Those services are operated
+        independently and may have their own terms and privacy practices. A link does not mean
+        Glowingsoft endorses or controls the third party, and you should review its terms before
+        using it.
+      </p>
+    ),
+  },
+  {
+    id: 'availability',
+    title: 'Availability and disclaimers',
+    content: (
+      <p>
+        We aim to keep website information useful and available, but content may change and access
+        may occasionally be interrupted. To the extent permitted by applicable law, the website is
+        provided on an &quot;as available&quot; basis. Nothing in these terms excludes a warranty or
+        right that cannot lawfully be excluded.
+      </p>
+    ),
+  },
+  {
+    id: 'liability',
+    title: 'Limitation of liability',
+    content: (
+      <p>
+        To the extent permitted by applicable law, Glowingsoft Technologies is not responsible
+        for indirect or consequential loss arising solely from your use of this informational
+        website. This section does not limit liability that cannot be limited by law, and it does
+        not replace the liability terms in a separate signed service agreement.
+      </p>
+    ),
+  },
+  {
+    id: 'governing-law',
+    title: 'Governing law and disputes',
+    content: (
+      <p>
+        Governing law and dispute resolution for a project will be specified in the relevant
+        signed service agreement. Any rights that cannot be limited under applicable law remain
+        unaffected.
+      </p>
+    ),
+  },
+  {
+    id: 'changes-contact',
+    title: 'Changes and contact',
+    content: (
+      <>
+        <p>
+          We may update these website terms from time to time. The updated version will be posted
+          on this page with a revised date. Continued use after an update means you have had the
+          opportunity to review the revised terms.
+        </p>
+        <p>
+          For questions about these terms, email{' '}
+          <a href="mailto:info@glowingsoft.com">info@glowingsoft.com</a>.
+        </p>
+      </>
+    ),
+  },
+];
+
+const TermsView = () => (
+  <LegalDocumentLayout
+    description="Read the terms that apply when you visit and use the Glowingsoft Technologies website."
+    relatedLabel="Read our Privacy Policy"
+    relatedPath="/privacy-policy"
+    sections={termsSections}
+    title="Terms of Use"
+    updatedAt="Last updated November 30, 2026"
+  />
+);
 
 export default TermsView;
