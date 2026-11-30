@@ -11,17 +11,32 @@ RewriteCond %{HTTP_HOST} ^dev\.glowingsoft\.com$ [NC]
 RewriteRule ^ - [L]
 
 # ── 2. Production only: force HTTPS + www ────────────────────────────────────
-RewriteCond %{HTTP_HOST} ^glowingsoft\.com$ [NC,OR]
-RewriteCond %{HTTP_HOST} ^www\.glowingsoft\.com$ [NC]
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^glowingsoft\.com$ [NC]
-RewriteRule ^(.*)$ https://www.glowingsoft.com/$1 [L,R=301]
+# Combine host/scheme normalization with slash removal when possible.
+RewriteCond %{HTTP_HOST} ^(www\.)?glowingsoft\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^www\.glowingsoft\.com$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.+)/$ https://www.glowingsoft.com/$1 [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^(www\.)?glowingsoft\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^www\.glowingsoft\.com$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://www.glowingsoft.com%{REQUEST_URI} [R=301,L,NE]
 
 # ── 3. Alias redirects (canonical consolidation) ─────────────────────────────
 RedirectMatch 301 ^/about/?$ https://www.glowingsoft.com/about-us
 RedirectMatch 301 ^/contact/?$ https://www.glowingsoft.com/contact-us
 
-# ── 4. React SPA – serve index.html ONLY for known dynamic client-routes ─────
+# ── 4. Use non-trailing-slash route URLs ─────────────────────────────────────
+RewriteCond %{HTTP_HOST} ^www\.glowingsoft\.com$ [NC]
+RewriteRule ^(.+)/$ https://www.glowingsoft.com/$1 [R=301,L]
+
+# Apache adds a slash to directory URLs by default. Serve prerendered route
+# indexes directly so the canonical no-slash URL resolves without a redirect.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ $1/index.html [L]
+
+# ── 5. React SPA – serve index.html ONLY for known dynamic client-routes ─────
 #    (all other static routes are pre-rendered to real dist/<route>/index.html
 #    files and are served directly by Apache; anything that matches neither
 #    now falls through to a genuine HTTP 404 instead of a soft 200.)
@@ -29,10 +44,10 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(blog/[^/]+|job-details/[^/]+|case-study/[^/]+)/?$ /index.html [L]
 
-# ── 4b. Real 404s for everything else ────────────────────────────────────────
+# ── 5b. Real 404s for everything else ────────────────────────────────────────
 ErrorDocument 404 /404.html
 
-# ── 5. Gzip compression ───────────────────────────────────────────────────────
+# ── 6. Gzip compression ───────────────────────────────────────────────────────
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html
   AddOutputFilterByType DEFLATE text/css
@@ -54,12 +69,12 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE image/x-icon
 </IfModule>
 
-# ── 6. Brotli compression (if available) ─────────────────────────────────────
+# ── 7. Brotli compression (if available) ─────────────────────────────────────
 <IfModule mod_brotli.c>
   AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml font/woff font/woff2 font/ttf font/otf application/manifest+json image/x-icon
 </IfModule>
 
-# ── 7. Browser caching ────────────────────────────────────────────────────────
+# ── 8. Browser caching ────────────────────────────────────────────────────────
 <IfModule mod_expires.c>
   ExpiresActive On
   # Hashed assets (JS/CSS) – immutable, 1 year
@@ -97,7 +112,7 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
-# ── 8. Correct MIME types ─────────────────────────────────────────────────────
+# ── 9. Correct MIME types ─────────────────────────────────────────────────────
 AddType application/javascript    .js
 AddType text/css                  .css
 AddType image/svg+xml             .svg
@@ -107,7 +122,7 @@ AddType font/woff2                .woff2
 AddType image/webp                .webp
 AddType image/avif                .avif
 
-# ── 9. Security headers ───────────────────────────────────────────────────────
+# ── 10. Security headers ─────────────────────────────────────────────────────
 # "always" so these are sent on error responses (e.g. the 404 page) too.
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"

@@ -12,37 +12,37 @@ import { serviceFAQData } from '../company-services/serviceFAQData';
 const services = [
   {
     icon: financeIcon,
-    title: 'Financial Infrastructure',
+    title: 'Digital Banking & Payment Systems',
     description:
       'We build digital banking apps, payment platforms, digital wallets, and lending systems, including payment gateway integrations (Stripe, PayPal, payment intents, subscriptions, checkout), bank API and open banking integrations, and KYC/onboarding workflows. Every system is engineered for the security, auditability, and compliance regulated financial products require.',
   },
   {
     icon: webIcon,
-    title: 'Enterprise Software',
+    title: 'Custom Enterprise Platforms',
     description:
       'We build business platforms, customer portals, and internal admin dashboards using React, Next.js, Node.js, and Laravel, with role-based access, audit logs, and secure authentication built in from day one. Replace fragile spreadsheets and legacy tools with software designed around how your business actually runs.',
   },
   {
     icon: aiIcon,
-    title: 'AI Business Automation',
+    title: 'AI Workflow Automation',
     description:
       'We build AI assistants, workflow automation, document processing (OCR), and intelligent search that eliminate manual work across financial and operational teams. Our automation integrates into your existing workflows, from fraud detection alerts to financial data processing.',
   },
   {
     icon: dataScienceIcon,
-    title: 'Business Intelligence',
+    title: 'Operational Data & Analytics',
     description:
       'We build transaction dashboards, revenue reporting, and executive analytics that turn raw operational data into decisions your leadership team can act on, including payment status dashboards, user activity tracking, and operational analytics views.',
   },
   {
     icon: mobileIcon,
-    title: 'Mobile Platforms',
+    title: 'Native & Cross-Platform Mobile Apps',
     description:
       'We build native iOS and Android applications and cross-platform apps with React Native, for customers, employees, and enterprise operations. Every app is optimised for speed, security, and scalability, from MVP to production-grade financial products.',
   },
   {
     icon: securityIcon,
-    title: 'Security & Compliance',
+    title: 'Privacy & Regulatory Controls',
     description:
       'Privacy, auditability, and compliance are built into every system we ship: secure authentication, encryption, role-based access, audit logs, and verification workflows designed for industries where a security gap is not an option.',
   },
