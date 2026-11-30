@@ -1,120 +1,162 @@
-const PrivacyPolicyView = () => {
-  return (
-    <>
-      <section className="bg-[#FFF3F3]">
-        <div className="mx-auto min-h-screen max-w-5xl px-4 py-28 sm:px-6">
-          <h2 className="poppin text-3xl font-bold tracking-wide lg:text-4xl">
-            Privacy Policy - Glowingsoft Technologies
-          </h2>
-          <p className="mb-4 mt-3">
-            At Glowingsoft Technologies, we are committed to protecting your
-            privacy. We understand that your personal information is important
-            to you, and we take our responsibility to safeguard it seriously.
-            This Privacy Policy outlines how we collect, use, and protect your
-            information.
-          </p>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            What Information Do We Collect?
-          </h2>
-          <p className="mb-4">
-            We collect information from our customers and users to provide and
-            improve our services. This information may include:
-          </p>
-          <ul className="mb-4 list-inside list-disc">
-            <li>
-              <strong>Contact Information:</strong> Your name, email address,
-              and phone number. This helps us communicate with you about your
-              account and provide support.
-            </li>
-            <li>
-              <strong>Billing Information:</strong> Your credit card or bank
-              account details to process payments for our products and services.
-            </li>
-            <li>
-              <strong>Technical Information:</strong> Your IP address, device
-              type, and operating system. We use this information to improve our
-              website and troubleshoot any issues.
-            </li>
-            <li>
-              <strong>Usage Data:</strong> Information about the pages you visit
-              and the services you use on our website. This helps us understand
-              how our services are being used and enhance your user experience.
-            </li>
-          </ul>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            How Do We Use Your Information?
-          </h2>
-          <p className="mb-4">We use the information we collect to:</p>
-          <ul className="mb-4 list-inside list-disc">
-            <li>Provide and manage our services</li>
-            <li>
-              Process transactions and send you related information, including
-              purchase confirmations and invoices
-            </li>
-            <li>
-              Send you technical notices, updates, security alerts, and support
-              messages
-            </li>
-            <li>Improve our website, services, and customer experience</li>
-            <li>Protect our users from fraud and abuse</li>
-          </ul>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            Do We Share Your Information with Third Parties?
-          </h2>
-          <p className="mb-4">
-            We do not share your information with third parties except in the
-            following cases:
-          </p>
-          <ul className="mb-4 list-inside list-disc">
-            <li>
-              <strong>With Your Consent:</strong> We will share your information
-              with third parties if you give us explicit consent to do so.
-            </li>
-            <li>
-              <strong>Compliance with Legal Requirements:</strong> We may
-              disclose your information if required to do so by law or in
-              response to a legal request, such as a subpoena or court order.
-            </li>
-            <li>
-              <strong>Protection Against Fraud:</strong> We may share
-              information to protect our users from fraud and abuse, such as
-              reporting fraudulent activities to law enforcement.
-            </li>
-          </ul>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            How Do We Protect Your Information?
-          </h2>
-          <p className="mb-4">
-            We take reasonable measures to protect your information from
-            unauthorized access, use, or disclosure. However, please be aware
-            that no security measures are perfect, and we cannot guarantee the
-            absolute security of your information.
-          </p>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">
-            Changes to This Privacy Policy
-          </h2>
-          <p className="mb-4">
-            We may update this Privacy Policy from time to time. If we make
-            changes, we will notify you by posting the updated policy on our
-            website. We encourage you to review this Privacy Policy periodically
-            to stay informed about how we are protecting your information.
-          </p>
-          <h2 className="mb-2 mt-6 text-2xl font-bold">Contact Us</h2>
-          <p className="mb-4">
-            If you have any questions or concerns about this Privacy Policy,
-            please contact us at{' '}
-            <a
-              className="underline underline-offset-2"
-              href="mailto:info@glowingsoft.com"
-              target="_blank"
-            >
-              info@glowingsoft.com
-            </a>
-          </p>
-        </div>
-      </section>
-    </>
-  );
-};
+import LegalDocumentLayout, { type LegalSection } from './LegalDocumentLayout';
+
+const privacySections: LegalSection[] = [
+  {
+    id: 'information-we-collect',
+    title: 'Information we collect',
+    content: (
+      <>
+        <p>
+          We may collect information you provide when you contact us, ask about a project, apply
+          for a role, or otherwise use our website. This can include:
+        </p>
+        <ul>
+          <li>
+            <strong>Contact and enquiry details:</strong> your name, email address, phone number,
+            company information, and the details you choose to include in a message.
+          </li>
+          <li>
+            <strong>Project and service information:</strong> details needed to understand and
+            respond to your request or provide services under a separate agreement.
+          </li>
+          <li>
+            <strong>Technical and usage information:</strong> device and browser details, IP
+            address, pages visited, and basic diagnostic or security logs.
+          </li>
+          <li>
+            <strong>Payment information:</strong> if a payment is arranged, relevant payment
+            information may be handled by the payment provider or under a separate agreement.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 'how-we-use-information',
+    title: 'How we use information',
+    content: (
+      <>
+        <p>We may use information to:</p>
+        <ul>
+          <li>respond to enquiries and provide requested information or services;</li>
+          <li>communicate about proposals, projects, support, or changes to our services;</li>
+          <li>operate, protect, troubleshoot, and improve our website and services;</li>
+          <li>understand website usage and measure performance where analytics are enabled; and</li>
+          <li>meet legal obligations and protect our rights, users, and systems.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 'cookies-and-tools',
+    title: 'Cookies and third-party tools',
+    content: (
+      <p>
+        The website may use cookies or similar technologies for analytics, security, spam
+        prevention, and support features. Depending on the page and features enabled, these may
+        include Google Analytics or Tag Manager, Google reCAPTCHA, and Tawk.to chat. These
+        providers may process information under their own privacy notices and settings. You can
+        manage cookies through your browser, although some website features may not work as
+        intended if they are blocked.
+      </p>
+    ),
+  },
+  {
+    id: 'sharing',
+    title: 'When information may be shared',
+    content: (
+      <>
+        <p>We may share information when reasonably needed with:</p>
+        <ul>
+          <li>service providers supporting hosting, communications, analytics, security, or support;</li>
+          <li>professional advisers or authorities where required by law or legal process; or</li>
+          <li>parties needed to protect people, prevent fraud, or protect our legal rights.</li>
+        </ul>
+        <p>
+          We aim to limit shared information to what is relevant to the specific purpose.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'retention-security',
+    title: 'Retention and security',
+    content: (
+      <p>
+        We retain information for as long as needed for the purposes described in this policy,
+        including service delivery, security, dispute resolution, and legal requirements. We use
+        reasonable safeguards designed to protect information, but no online transmission or
+        storage method can be guaranteed completely secure.
+      </p>
+    ),
+  },
+  {
+    id: 'international-processing',
+    title: 'International processing',
+    content: (
+      <p>
+        Glowingsoft serves clients in Pakistan and the United States, and service providers may
+        process information in other locations. Where required, we will apply appropriate
+        safeguards for cross-border processing. The specific locations and safeguards should be
+        confirmed against the providers and services used for your request.
+      </p>
+    ),
+  },
+  {
+    id: 'choices-and-rights',
+    title: 'Your choices and privacy rights',
+    content: (
+      <p>
+        Depending on where you live, privacy laws may give you rights to request access to,
+        correction of, deletion of, or limits on certain personal information. You can contact us
+        at <a href="mailto:info@glowingsoft.com">info@glowingsoft.com</a> to ask a question or
+        submit a request. We may need to verify your identity and will respond as required by
+        applicable law.
+      </p>
+    ),
+  },
+  {
+    id: 'children',
+    title: "Children's information",
+    content: (
+      <p>
+        This website is intended for businesses and adults and is not directed to children. Please
+        do not submit a child's personal information through the website. If you believe a child
+        has provided information to us, contact us so we can review the request.
+      </p>
+    ),
+  },
+  {
+    id: 'policy-changes',
+    title: 'Changes to this policy',
+    content: (
+      <p>
+        We may revise this policy when our practices or legal requirements change. The latest
+        version will be posted on this page with an updated date. Please review it periodically.
+      </p>
+    ),
+  },
+  {
+    id: 'contact',
+    title: 'Contact us',
+    content: (
+      <p>
+        For privacy questions or requests, email{' '}
+        <a href="mailto:info@glowingsoft.com">info@glowingsoft.com</a>.
+      </p>
+    ),
+  },
+];
+
+const PrivacyPolicyView = () => (
+  <LegalDocumentLayout
+    description="Learn what information Glowingsoft Technologies may collect, how it is used, and the choices available to you."
+    relatedLabel="Read our Terms of Use"
+    relatedPath="/terms"
+    sections={privacySections}
+    title="Privacy Policy"
+    updatedAt="Last updated November 30, 2026"
+  />
+);
 
 export default PrivacyPolicyView;
