@@ -13,7 +13,6 @@ dist-ssr
 *.local
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -24,9 +23,7 @@ dist-ssr
 *.sw?
 
 
-.env
-.env.local
-.env.production
 
 FINTECH_POSITIONING_ROADMAP.md
 *.md
+config.bat
