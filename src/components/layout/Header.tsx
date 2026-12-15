@@ -24,6 +24,7 @@ export const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [jobsModalOpen, setJobsModalOpen] = useState(false);
 
   const handleToggle = () => setMenuOpen((prev) => !prev);
 
@@ -52,6 +53,23 @@ export const Header: React.FC = () => {
     setDropdownOpen(false);
     setMobileServicesOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!jobsModalOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setJobsModalOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [jobsModalOpen]);
 
   const isActive = location.pathname === '/services';
 
@@ -166,6 +184,15 @@ export const Header: React.FC = () => {
                 </li>
               );
             })}
+            <li>
+              <button
+                type="button"
+                onClick={() => setJobsModalOpen(true)}
+                className="text-[15px] font-normal text-black hover:text-primary"
+              >
+                Jobs
+              </button>
+            </li>
           </ul>
 
           {/* ------------ RIGHT SIDE BUTTON - DESKTOP ------------*/}
@@ -299,6 +326,18 @@ export const Header: React.FC = () => {
                 </li>
               );
             })}
+            <li className="border-b border-gray-300 px-2 py-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setJobsModalOpen(true);
+                }}
+                className="flex w-full items-center text-nowrap text-[15px] font-medium text-slate-900 hover:text-primary"
+              >
+                Jobs
+              </button>
+            </li>
 
             {/* ------------ BUTTONS INSIDE MOBILE MENU ------------*/}
             <li className="mt-6 flex flex-col flex-wrap gap-3">
@@ -314,6 +353,34 @@ export const Header: React.FC = () => {
           </ul>
         </div>
       </header>
+      {jobsModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Glowingsoft Jobs"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setJobsModalOpen(false);
+          }}
+        >
+          <div className="relative h-[calc(100vh-24px)] w-full max-w-6xl overflow-hidden rounded-2xl bg-white shadow-2xl sm:h-[calc(100vh-48px)]">
+            <button
+              type="button"
+              onClick={() => setJobsModalOpen(false)}
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl font-bold text-slate-700 shadow-lg hover:text-primary"
+              aria-label="Close Jobs"
+            >
+              x
+            </button>
+            <iframe
+              title="Glowingsoft Jobs"
+              src="https://glowingify.com/jobs"
+              className="h-full w-full border-0"
+              allow="clipboard-read; clipboard-write"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
