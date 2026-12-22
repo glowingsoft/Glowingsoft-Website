@@ -27,10 +27,7 @@ dist-ssr
 FINTECH_POSITIONING_ROADMAP.md
 *.md
 
-.env
-.env.local
 
 # Environment files (secrets) - never commit
-.env
-.env.*
 !.env.example
+config.bat
