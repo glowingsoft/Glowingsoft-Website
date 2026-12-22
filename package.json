@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node initiate && node initiate && node initiate && vite --port 5174",
-    "build": "node initiate && node initiate && node initiate && vite build && node scripts/prerender.mjs",
-    "build:vite": "node initiate && node initiate && node initiate && vite build",
+    "dev": "vite --port 5174",
+    "build": "vite build && node scripts/prerender.mjs",
+    "build:vite": "vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,css,md}\"",
