@@ -27,5 +27,4 @@ dist-ssr
 FINTECH_POSITIONING_ROADMAP.md
 *.md
 
-.env
-.env.local
+config.bat
